@@ -1,0 +1,36 @@
+{
+    # LLM configuration for Hero Mode.
+    # Set your preferred provider below. The system tries each fallback in order
+    # until one succeeds.
+    #
+    # At minimum, set OPENAI_API_KEY in .env for gpt-4o.
+    # For Anthropic, set ANTHROPIC_API_KEY. For Mistral, set MISTRAL_API_KEY.
+
+    "llm_config" {
+        "fallbacks": [
+            {
+                # Ollama — fully local, no internet needed after model download
+                # Install: https://ollama.com/download
+                # Download model: ollama pull llama3.2
+                "class": "ollama",
+                "model_name": "qwen2.5:7b",
+            },
+            {
+                # OpenAI GPT-4o — uses OPENAI_API_KEY from .env
+                "class": "openai",
+                "model_name": "gpt-4o",
+            },
+            {
+                # Mistral via OpenAI-compatible endpoint — uses MISTRAL_API_KEY
+                "class": "openai",
+                "model_name": "mistral-large-latest",
+                "openai_api_key": ${?MISTRAL_API_KEY},
+                "openai_api_base": "https://api.mistral.ai/v1",
+            },
+            {
+                # Anthropic Claude — uses ANTHROPIC_API_KEY
+                "model_name": "claude-sonnet",
+            }
+        ]
+    }
+}

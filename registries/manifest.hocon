@@ -1,0 +1,7 @@
+{
+    # Hero Mode manifest — registers only the hero_mode_activated agent network.
+    # To add more agent networks later, add entries here.
+    "hero_mode_activated.hocon": true,
+
+    include "registries/generated/manifest.hocon",
+}
